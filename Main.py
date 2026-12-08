@@ -1,6 +1,7 @@
 import pandas as pd
 from nicegui import ui
 import plotly.express as px
+import requests
 
 #Vi "laver" dataet:
 
@@ -60,8 +61,10 @@ def update_plot(parameter: str):
 
 ui.label("CO2 Forecast App").classes("text-2xl font-bold")
 ui.label("Model data for copenhagen")
-ui.button("CO2", on_click=lambda: update_plot("CO2"))
-ui.button("AQI", on_click=lambda: update_plot("AQI"))
+with ui.card():
+    ui.label("knapper, der ændrer vist data")
+    ui.button("CO2", on_click=lambda: update_plot("CO2"))
+    ui.button("AQI", on_click=lambda: update_plot("AQI"))
 
 
 
