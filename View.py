@@ -1,56 +1,76 @@
 import pandas as pd
-from nicegui import ui
+from nicegui import ui, run
 import plotly.express as px
 
 from Model import STATIONS
 from Viewmodel import ViewModel
 
-def update_plot():
+@ui.refreshable
+def vis_graf():
+    if vm.state.error_message:
+        ui.label(
+            f"Fejl: {vm.state.error_message}"
+        ).classes("text-red-600")
 
-    # Hent data for den valgte by
-    vm.load_data()
+    elif vm.state.data.empty:
+        ui.label("Der er ingen data at vise.")
 
-    # Find den valgte parameter
-    parameter = vm.state.parameter
+    else:
+        parameter = vm.state.parameter
 
-    # Vælg kolonne, titel og enhed
-    if parameter == "CO2":
+        if parameter == "CO2":
+            column = "carbon_dioxide"
+            title = "CO2 Forecast"
+            unit = "CO2 (ppm)"
 
-        column = "carbon_dioxide"
-        title = "CO2 Forecast"
-        unit = "CO2 (ppm)"
+        elif parameter == "AQI":
+            column = "european_aqi"
+            title = "AQI Forecast"
+            unit = "European AQI"
 
-    elif parameter == "AQI":
+        elif parameter == "NO2":
+            column = "nitrogen_dioxide"
+            title = "NO2 Forecast"
+            unit = "NO2"
 
-        column = "european_aqi"
-        title = "AQI Forecast"
-        unit = "European AQI"
+        figure = px.line(
+            vm.state.data,
+            x="time",
+            y=column,
+            markers=True,
+            title=title,
+            labels={column: unit}
+        )
 
-    elif parameter == "NO2":
+        ui.plotly(figure).classes("w-full")
 
-        column = "nitrogen_dioxide"
-        title = "NO2 Forecast"
-        unit = "NO2"
 
-    # Lav grafen
-    figure = px.line(
-        vm.state.data,
-        x="time",
-        y=column,
-        markers=True,
-        title=title,
-        labels={
-            column: unit
-        }
-    )
-
-    # Opdater grafen
-    plot1.figure = figure
-    plot1.update()
-
+    print("By:", vm.state.city)
     print(vm.state.city, vm.state.parameter)
 
+async def update_city():
+    # Vis at appen henter data
+    vm.state.is_loading = True
 
+    # Fjern gamle data og gamle fejlbeskeder
+    vm.state.data = pd.DataFrame()
+    vm.state.error_message = None
+
+    # Opdater visningerne, så gamle data forsvinder
+    vis_graf.refresh()
+    vis_tabel.refresh()
+
+    try:
+        # Hent data i en separat tråd
+        await run.io_bound(vm.load_data)
+
+    finally:
+        # Skjul spinneren, når datahentningen er afsluttet
+        vm.state.is_loading = False
+
+        # Opdater graf og tabel med de nye data
+        vis_graf.refresh()
+        vis_tabel.refresh()
 
 # Opretter ViewModel
 vm = ViewModel()
@@ -63,6 +83,10 @@ vm.load_data()
 ui.label("Air Quality Forecast").classes(
     "text-2xl font-bold"
 )
+
+spinner=ui.spinner(size="lg")
+spinner.bind_visibility_from(vm.state, "is_loading")
+
 
 # Byvælger
 city_select = ui.select(
@@ -97,26 +121,44 @@ parameter_select = ui.select(
 parameter_select.bind_value(vm.state, "parameter")
 
 city_select.on_value_change(
-    lambda e: update_plot()
+    lambda e: update_city()
 )
 
 parameter_select.on_value_change(
-    lambda e: update_plot()
-)
+    lambda e: (vis_graf.refresh(),
+               vis_tabel.refresh()
+               )
+                )
 
 
 # Graf
-plot1 = ui.plotly(
-    px.line(
-        vm.state.data,
-        x="time",
-        y="carbon_dioxide",
-        title="CO2 Forecast",
-        labels={
-            "carbon_dioxide": "CO2 (ppm)"
-        }
-    )
-).classes("w-full")
+vis_graf()
 
+@ui.refreshable
+def vis_tabel():
+    if vm.state.error_message:
+        ui.label("Tabellen kan ikke vises på grund af en fejl.")
+
+    elif vm.state.data.empty:
+        ui.label("Der er ingen data at vise i tabellen.")
+
+    else:
+        # Lav en kopi, så originaldata ikke ændres
+        df = vm.state.data.copy()
+
+        # Formater tidspunktet
+        df["time"] = df["time"].dt.strftime("%d-%m-%Y %H:%M")
+
+        ui.table(
+            columns=[
+                {"name": "time", "label": "Tidspunkt", "field": "time"},
+                {"name": "carbon_dioxide", "label": "CO2", "field": "carbon_dioxide"},
+                {"name": "european_aqi", "label": "AQI", "field": "european_aqi"},
+                {"name": "nitrogen_dioxide", "label": "NO2", "field": "nitrogen_dioxide"},
+            ],
+            rows=df.to_dict("records")
+        ).classes("w-full")
+
+vis_tabel()
 
 ui.run()

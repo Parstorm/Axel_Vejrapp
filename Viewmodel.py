@@ -17,6 +17,10 @@ class State:
         default_factory=pd.DataFrame
     )
 
+    error_message: str | None = None
+
+    is_loading: bool=False
+
 
 class ViewModel:
 
@@ -25,10 +29,23 @@ class ViewModel:
         self.state = State()
 
     def load_data(self):
+        # Fjern gamle data, så de ikke vises ved en fejl
+        self.state.data = pd.DataFrame()
+        self.state.error_message = None
 
-        self.state.data = fetch_air_quality(
-            city=self.state.city,
-            forecast_days=3
-        )
+        try:
+            self.state.data = fetch_air_quality(
+                city=self.state.city,
+                forecast_days=3
+            )
+
+            if self.state.data.empty:
+                self.state.error_message = (
+                    "Der blev ikke fundet data for den valgte by."
+                )
+
+        except Exception as error:
+            self.state.data = pd.DataFrame()
+            self.state.error_message = str(error)
 
         return self.state.data
