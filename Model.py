@@ -15,7 +15,7 @@ STATIONS={
 }
 
 
-def fetch_forecast(
+def fetch_air_quality(
     address: str,
     parameter: str,
     forecast_days: int,
@@ -73,7 +73,10 @@ def make_co2_table() -> pd.DataFrame:
 #Der skal så også registreres den tilhørende carbon dioxide på tidspunktet
             "carbon_dioxide (ppm)": [421.2, 422.5, 424.1, 423.6, 422.8],
 
-            "european_aqi": [37, 41, 45, 43, 38]
+            "european_aqi": [37, 41, 45, 43, 38],
+
+            #Trin 3 nyt linje af vores hardkoded data
+            "nitrogen_dioxide": [12.1, 13.4, 14.2, 13.8, 12.9]
 
         }
 
@@ -82,7 +85,7 @@ def make_co2_table() -> pd.DataFrame:
 
 
 if __name__ == "__main__":
-    print(fetch_forecast(address="COPENHAGEN",
+    print(fetch_air_quality(address="COPENHAGEN",
                          parameter="temperature_2m_max",
                          forecast_days=3,
                          STATIONS=STATIONS))

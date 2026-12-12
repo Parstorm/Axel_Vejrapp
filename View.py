@@ -11,11 +11,17 @@ def make_co2_plot(df: pd.DataFrame, parameter: str = "CO2"):
         title = "CO2 Forecast"
         y_label = "CO2 (ppm)"
 
-    else:
+    elif parameter == "AQI":
 
         y_column = "european_aqi"
         title = "AQI Forecast"
         y_label = "European AQI"
+
+    elif parameter == "NO2":
+
+        y_column = "nitrogen_dioxide"
+        title = "NO2 Forecast"
+        y_label = "NO2"
 
     return px.line(
         df,
