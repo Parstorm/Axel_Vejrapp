@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d37c0747-06ba-48f6-9985-641af8e9e2b5" name="Changes" comment="Lidt af del 3 er færdig">
+    <list default="true" id="d37c0747-06ba-48f6-9985-641af8e9e2b5" name="Changes" comment="Stadig trin 3&#10;&#10;&#10;Fejl 1 rettet - jeg fik No2 skrevet ind i selve appen, men jeg glemte at tilføje det til datasættet, så det gør jeg. Jeg skriver derudover bare nogle random værdier ind.&#10;&#10;&#10;Jeg har også struktureret min app på en måde der ikke opfylder kravene til det her trin så jeg fikse lige dem.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Model.py" beforeDir="false" afterPath="$PROJECT_DIR$/Model.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/View.py" beforeDir="false" afterPath="$PROJECT_DIR$/View.py" afterDir="false" />
@@ -108,7 +108,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796768809605</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="Stadig trin 3&#10;&#10;&#10;Fejl 1 rettet - jeg fik No2 skrevet ind i selve appen, men jeg glemte at tilføje det til datasættet, så det gør jeg. Jeg skriver derudover bare nogle random værdier ind.&#10;&#10;&#10;Jeg har også struktureret min app på en måde der ikke opfylder kravene til det her trin så jeg fikse lige dem.">
+      <option name="closed" value="true" />
+      <created>1797089401952</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1797089401952</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -118,6 +126,7 @@
     <MESSAGE value="Først commit" />
     <MESSAGE value="Trin 1 lavet" />
     <MESSAGE value="Lidt af del 3 er færdig" />
-    <option name="LAST_COMMIT_MESSAGE" value="Lidt af del 3 er færdig" />
+    <MESSAGE value="Stadig trin 3&#10;&#10;&#10;Fejl 1 rettet - jeg fik No2 skrevet ind i selve appen, men jeg glemte at tilføje det til datasættet, så det gør jeg. Jeg skriver derudover bare nogle random værdier ind.&#10;&#10;&#10;Jeg har også struktureret min app på en måde der ikke opfylder kravene til det her trin så jeg fikse lige dem." />
+    <option name="LAST_COMMIT_MESSAGE" value="Stadig trin 3&#10;&#10;&#10;Fejl 1 rettet - jeg fik No2 skrevet ind i selve appen, men jeg glemte at tilføje det til datasættet, så det gør jeg. Jeg skriver derudover bare nogle random værdier ind.&#10;&#10;&#10;Jeg har også struktureret min app på en måde der ikke opfylder kravene til det her trin så jeg fikse lige dem." />
   </component>
 </project>

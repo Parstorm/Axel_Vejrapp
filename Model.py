@@ -15,48 +15,40 @@ STATIONS={
 }
 
 
-def fetch_air_quality(
-    address: str,
-    parameter: str,
-    forecast_days: int,
-    STATIONS: dict,
-):
-    #Lat og lon er varibler her som samles af fetch_coordinater
-    #lat, lon = fetch_coordinates(address=STATIONS[address])
-    lat, lon = STATIONS[address]
-    url = "https://api.open-meteo.com/v1/forecast"
+def fetch_air_quality(city: str, forecast_days: int = 3) -> pd.DataFrame:
+
+    lat, lon = STATIONS[city]
+
+    url = "https://air-quality-api.open-meteo.com/v1/air-quality"
+
     params = {
         "latitude": lat,
         "longitude": lon,
-        "hourly": [parameter, "carbon_dioxide", "european_aqi", "nitrogen_dioxide"],
-        "daily": [
-            "temperature_2m_max",
-            "temperature_2m_min",
+        "hourly": [
+            "carbon_dioxide",
+            "european_aqi",
+            "nitrogen_dioxide",
         ],
         "forecast_days": forecast_days,
-        "timezone": "Europe/Copenhagen",
-        "models": "dmi_seamless",
+        "timezone": "auto",
     }
-    print("waiting for response", flush=True)
 
     response = requests.get(
         url,
         params=params,
-        timeout=10,
+        timeout=20
     )
+
     response.raise_for_status()
-    print("Response received", flush=True)
+
     data = response.json()
-    # Each item in data["hourly"] is a list, so it becomes a column in the DataFrame.
-    hourly_dataframe = pd.DataFrame(data["hourly"])
-    hourly_dataframe = hourly_dataframe.rename(columns={"time": "date"})
-    hourly_dataframe["date"] = pd.to_datetime(hourly_dataframe["date"])
 
-    daily_dataframe = pd.DataFrame(data["daily"])
-    daily_dataframe = daily_dataframe.rename(columns={"time": "date"})
-    daily_dataframe["date"] = pd.to_datetime(daily_dataframe["date"])
+    df = pd.DataFrame(data["hourly"])
 
-    return hourly_dataframe, daily_dataframe
+    df["time"] = pd.to_datetime(df["time"])
+
+    return df
+
 
 #Vi forventer at der kommer en pandas dataframe ud af denne funktion
 def make_co2_table() -> pd.DataFrame:

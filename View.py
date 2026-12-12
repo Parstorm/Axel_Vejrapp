@@ -1,33 +1,122 @@
 import pandas as pd
-import plotly.express as px
 from nicegui import ui
+import plotly.express as px
 
+from Model import STATIONS
+from Viewmodel import ViewModel
 
-def make_co2_plot(df: pd.DataFrame, parameter: str = "CO2"):
+def update_plot():
 
+    # Hent data for den valgte by
+    vm.load_data()
+
+    # Find den valgte parameter
+    parameter = vm.state.parameter
+
+    # Vælg kolonne, titel og enhed
     if parameter == "CO2":
 
-        y_column = "carbon_dioxide (ppm)"
+        column = "carbon_dioxide"
         title = "CO2 Forecast"
-        y_label = "CO2 (ppm)"
+        unit = "CO2 (ppm)"
 
     elif parameter == "AQI":
 
-        y_column = "european_aqi"
+        column = "european_aqi"
         title = "AQI Forecast"
-        y_label = "European AQI"
+        unit = "European AQI"
 
     elif parameter == "NO2":
 
-        y_column = "nitrogen_dioxide"
+        column = "nitrogen_dioxide"
         title = "NO2 Forecast"
-        y_label = "NO2"
+        unit = "NO2"
 
-    return px.line(
-        df,
+    # Lav grafen
+    figure = px.line(
+        vm.state.data,
         x="time",
-        y=y_column,
+        y=column,
         markers=True,
         title=title,
-        labels={y_column: y_label}
+        labels={
+            column: unit
+        }
     )
+
+    # Opdater grafen
+    plot1.figure = figure
+    plot1.update()
+
+    print(vm.state.city, vm.state.parameter)
+
+
+
+# Opretter ViewModel
+vm = ViewModel()
+
+# Henter data
+vm.load_data()
+
+
+# Overskrift
+ui.label("Air Quality Forecast").classes(
+    "text-2xl font-bold"
+)
+
+# Byvælger
+city_select = ui.select(
+    options={
+        "COPENHAGEN": "København",
+        "AARHUS": "Aarhus",
+        "LONDON": "London",
+        "PARIS": "Paris",
+        "ROME": "Rom",
+        "MADRID": "Madrid"
+    },
+    value=vm.state.city,
+    label="Vælg by"
+)
+
+# Binder byvælger til state
+city_select.bind_value(vm.state, "city")
+
+
+# Parameter-vælger
+parameter_select = ui.select(
+    options={
+        "CO2": "CO₂",
+        "AQI": "AQI",
+        "NO2": "NO₂"
+    },
+    value=vm.state.parameter,
+    label="Vælg parameter"
+)
+
+# Binder parameter til state
+parameter_select.bind_value(vm.state, "parameter")
+
+city_select.on_value_change(
+    lambda e: update_plot()
+)
+
+parameter_select.on_value_change(
+    lambda e: update_plot()
+)
+
+
+# Graf
+plot1 = ui.plotly(
+    px.line(
+        vm.state.data,
+        x="time",
+        y="carbon_dioxide",
+        title="CO2 Forecast",
+        labels={
+            "carbon_dioxide": "CO2 (ppm)"
+        }
+    )
+).classes("w-full")
+
+
+ui.run()
