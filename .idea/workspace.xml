@@ -4,11 +4,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d37c0747-06ba-48f6-9985-641af8e9e2b5" name="Changes" comment="Trin 3 er færdig">
+    <list default="true" id="d37c0747-06ba-48f6-9985-641af8e9e2b5" name="Changes" comment="Trin 4 færdig plus ekstra spinner.">
+      <change afterPath="$PROJECT_DIR$/src/air_app/main.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/air_app/models/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/air_app/models/services.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/air_app/views/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/Axel_Vejrapp.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/Axel_Vejrapp.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Model.py" beforeDir="false" afterPath="$PROJECT_DIR$/Model.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/View.py" beforeDir="false" afterPath="$PROJECT_DIR$/View.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Viewmodel.py" beforeDir="false" afterPath="$PROJECT_DIR$/Viewmodel.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Model.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/air_app/models/model.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/View.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/air_app/views/view.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Viewmodel.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/air_app/views/viewmodel.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/options.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/air_app/__init__.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -46,29 +52,39 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Python.Main.executor&quot;: &quot;Run&quot;,
-    &quot;Python.Model.executor&quot;: &quot;Run&quot;,
-    &quot;Python.View.executor&quot;: &quot;Run&quot;,
-    &quot;Python.Viewmodel.executor&quot;: &quot;Run&quot;,
-    &quot;Python.options.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.Main.executor": "Run",
+    "Python.Model.executor": "Run",
+    "Python.View.executor": "Run",
+    "Python.Viewmodel.executor": "Run",
+    "Python.main.executor": "Run",
+    "Python.options.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "master",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
   }
-}</component>
+}]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\axsew\PycharmProjects\Axel_Vejrapp\src\air_app" />
+      <recent name="C:\Users\axsew\PycharmProjects\Axel_Vejrapp\src" />
+      <recent name="C:\Users\axsew\PycharmProjects\Axel_Vejrapp" />
+      <recent name="C:\Users\axsew\PycharmProjects\Axel_Vejrapp\src\air_app\views" />
+      <recent name="C:\Users\axsew\PycharmProjects\Axel_Vejrapp\src\air_app\models" />
+    </key>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -124,7 +140,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797091446234</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="Trin 4 færdig plus ekstra spinner.">
+      <option name="closed" value="true" />
+      <created>1797094735259</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1797094735259</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -136,6 +160,7 @@
     <MESSAGE value="Lidt af del 3 er færdig" />
     <MESSAGE value="Stadig trin 3&#10;&#10;&#10;Fejl 1 rettet - jeg fik No2 skrevet ind i selve appen, men jeg glemte at tilføje det til datasættet, så det gør jeg. Jeg skriver derudover bare nogle random værdier ind.&#10;&#10;&#10;Jeg har også struktureret min app på en måde der ikke opfylder kravene til det her trin så jeg fikse lige dem." />
     <MESSAGE value="Trin 3 er færdig" />
-    <option name="LAST_COMMIT_MESSAGE" value="Trin 3 er færdig" />
+    <MESSAGE value="Trin 4 færdig plus ekstra spinner." />
+    <option name="LAST_COMMIT_MESSAGE" value="Trin 4 færdig plus ekstra spinner." />
   </component>
 </project>

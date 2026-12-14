@@ -3,7 +3,7 @@
 from dataclasses import dataclass, field
 import pandas as pd
 
-from Model import fetch_air_quality
+from air_app.models.services import fetch_air_quality
 
 
 @dataclass

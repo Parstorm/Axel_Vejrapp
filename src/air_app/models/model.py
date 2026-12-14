@@ -1,9 +1,6 @@
 import pandas as pd
 import requests
 
-lat=0
-lon=0
-name=None
 
 STATIONS={
     "COPENHAGEN": (55.6759,12.5655),
@@ -14,6 +11,7 @@ STATIONS={
     "MADRID": (40.4165,-3.7026),
 }
 
+"""
 
 def fetch_air_quality(city: str, forecast_days: int = 3) -> pd.DataFrame:
 
@@ -139,7 +137,7 @@ if __name__ == "__main__":
 
     # Laver en funktion der henter koordinater --
     # Inddrager stringet "address", og vi forventer at få en tuple med to floats i som vores output
-    """def fetch_coordinates(address) -> tuple[float, float]:
+    def fetch_coordinates(address) -> tuple[float, float]:
 
         #Definerer URL
         url = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=55.6759&longitude=12.5655&hourly=carbon_dioxide,nitrogen_dioxide,european_aqi"
@@ -201,5 +199,6 @@ if __name__ == "__main__":
         return (
             float(location["lat"]),
             float(location["lon"]),
-        )"""
+        )
 
+"""""
