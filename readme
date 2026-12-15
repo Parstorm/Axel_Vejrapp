@@ -1,0 +1,46 @@
+Jeg glemte at tilføje en readme.md da jeg lavede denne projekt, så jeg må nøjes med at skrive i sådan en her
+tekst fil.
+
+1. "forklare, hvad din app kan, hvordan man installerer og starter den, og hvilke features den har"
+
+Da jeg også har lavet de ekstra dele af afleveringen, så kan man app siges at have følgende:
+
+Startside - image 1
+Forecast side - image 2
+Det at man kan favorite en by - image 2
+Historisk luftkvalitet - image 3
+Sammenligning af byer - image 4
+Det ekstra opgave med EU kortet - image 5
+
+
+2. En kort refleksion
+
+Når brugeren vælger en by igennem drop-down menuen, sker det i view. Når en by vælges bliver funktionen
+"change_city()" kaldt, når det her sker ændre bynavnet i ViewModel og der gemmes samtidigt valget igennem
+repository klassen jeg har lavet. Efter det, kalder View på funktionen "update_city()", hvsilket starter indlæsningen
+af det nye data. Viewmodel kalder "load_data()" hvilke bruger funktionen "fetch_air_quality()" fra Model.
+Byens koordinater bliver fundet i STATIONS dictionarien og vi finder så det tilhørende data fra open meteos API'et.
+Dataen bliver så lavet om til en DataFrame igennem Pandas library og det bliver sendt tilbage til ViewModel.
+Som det sidste bliver grafen opdateret til at tilpasse det nye data.
+
+Single source of truth bruges i min app for for den nuværende tilstand i ViewModels state. Det indeholder blandet andet
+byen der er valgt, parameteren samt data og fejlbeskeder. Dette gør, naturligvis, at View ikke skal holde styr på
+forskellige versioner af det helt samme. Min brugerinstatilling håndteres af UserPreferencesRepositiory klassen der
+står for at læse og skrive den valgte by samt favoritbyer og parameter. Hvis jeg ikke havde brugt SSOt ville det være
+meget nemt at lave fejl der kunne lede til at brugeren får de forkerte oplysninger, det ville desuden tage meget længere
+tid at ændre alt manuelt.
+
+I model forsøger services.py at hente data fra API'et, hvis dette ikke lykkedes sender den en fejl tilbage med en
+forklarende besked som jeg har skrevet. I viewmodel bliver fejl fanget med try og except. Gammel data fjernes så, og
+fejlbeskeden gemmes i "state.error_message".
+
+Jeg har valgt at lave en dropdown menu fordi det var det jeg kunne komme i tanke om, da jeg tænke på UI elementer der
+er simple og ikke fylder for meget. Jeg bruger grafer fordi at det var det vi fik at vide at vi skulle. Jeg har brugt
+en tabel til at vise konkret numre.
+
+Næste gang jeg laver sådan en her projekt, kommer til nok til at planlægge bedre, for jeg følte jeg ville lave mange
+ting på min egen måde i den her projekt, bare for at slette det et trin eller to senere. Måske vil jeg også lave MVVM
+arkitektur planlægning før jeg starter projektet så det hele ikke er blandet når det skal sepereres.
+
+Hvordan man launcher spillet:
+

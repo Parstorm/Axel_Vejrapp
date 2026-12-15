@@ -4,17 +4,27 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d37c0747-06ba-48f6-9985-641af8e9e2b5" name="Changes" comment="Trin 4 færdig plus ekstra spinner.">
-      <change afterPath="$PROJECT_DIR$/src/air_app/main.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/air_app/models/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/air_app/models/services.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/air_app/views/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/Axel_Vejrapp.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/Axel_Vejrapp.iml" afterDir="false" />
+    <list default="true" id="d37c0747-06ba-48f6-9985-641af8e9e2b5" name="Changes" comment="Fik sider til at virke og kan nu launches igennem terminalen istedet for køre knappen. Meget svært trin!">
+      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Image 1.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Image 2.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Image 3.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Image 4.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Image 5.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/readme" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/air_app/models/repository.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/air_app/views/compare.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/air_app/views/compare_viewmodel.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/air_app/views/history.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/air_app/views/history_viewmodel.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/air_app/views/map.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/air_app/views/map_viewmodel.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Model.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/air_app/models/model.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/View.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/air_app/views/view.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Viewmodel.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/air_app/views/viewmodel.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/options.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/air_app/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/air_app/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/air_app/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/air_app/models/model.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/air_app/models/model.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/air_app/models/services.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/air_app/models/services.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/air_app/views/view.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/air_app/views/view.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/air_app/views/viewmodel.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/air_app/views/viewmodel.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -66,6 +76,7 @@
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "master",
+    "last_opened_file_path": "C:/Users/axsew/PycharmProjects/Axel_Vejrapp",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.detected.package.tslint": "true",
@@ -73,10 +84,14 @@
     "node.js.selected.package.jshint": "",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "settings.editor.selected.configurable": "terminal"
   }
 }]]></component>
   <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\axsew\PycharmProjects\Axel_Vejrapp" />
+    </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\axsew\PycharmProjects\Axel_Vejrapp\src\air_app" />
       <recent name="C:\Users\axsew\PycharmProjects\Axel_Vejrapp\src" />
@@ -148,7 +163,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797094735259</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="Fik sider til at virke og kan nu launches igennem terminalen istedet for køre knappen. Meget svært trin!">
+      <option name="closed" value="true" />
+      <created>1797274737637</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1797274737637</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -161,6 +184,7 @@
     <MESSAGE value="Stadig trin 3&#10;&#10;&#10;Fejl 1 rettet - jeg fik No2 skrevet ind i selve appen, men jeg glemte at tilføje det til datasættet, så det gør jeg. Jeg skriver derudover bare nogle random værdier ind.&#10;&#10;&#10;Jeg har også struktureret min app på en måde der ikke opfylder kravene til det her trin så jeg fikse lige dem." />
     <MESSAGE value="Trin 3 er færdig" />
     <MESSAGE value="Trin 4 færdig plus ekstra spinner." />
-    <option name="LAST_COMMIT_MESSAGE" value="Trin 4 færdig plus ekstra spinner." />
+    <MESSAGE value="Fik sider til at virke og kan nu launches igennem terminalen istedet for køre knappen. Meget svært trin!" />
+    <option name="LAST_COMMIT_MESSAGE" value="Fik sider til at virke og kan nu launches igennem terminalen istedet for køre knappen. Meget svært trin!" />
   </component>
 </project>

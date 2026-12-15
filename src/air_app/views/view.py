@@ -5,10 +5,13 @@ import plotly.express as px
 
 from air_app.models.model import STATIONS
 from air_app.views.viewmodel import ViewModel
-
+from nicegui.storage import Storage
+import nicegui
 
 # Opretter ViewModel
 def forecast_page():
+    print("NiceGUI version:", nicegui.__version__)
+    print("Storage secret registreret:", Storage.secret is not None)
 
     vm = ViewModel()
 
@@ -22,7 +25,7 @@ def forecast_page():
             ).classes("text-red-600")
 
         elif vm.state.data.empty:
-            ui.label("Der er ingen data at vise.")
+            ui.label("Der er ingen data at vise, loader nok bare.")
 
         else:
             parameter = vm.state.parameter
@@ -59,11 +62,11 @@ def forecast_page():
 
         if vm.state.error_message:
             ui.label(
-                "Tabellen kan ikke vises på grund af en fejl."
+                "Tabellen kan ikke vises på grund af en fejl, jeg er ikke helt sikker på hvad det er for en dog."
             )
 
         elif vm.state.data.empty:
-            ui.label("Der er ingen data at vise i tabellen.")
+            ui.label("Der er ingen data at vise i tabellen lig nu, vent evt. lidt.")
 
         else:
             df = vm.state.data.copy()
@@ -123,18 +126,13 @@ def forecast_page():
         vis_tabel.refresh()
 
 
-    print("FØR OVERSKRIFT")
-
     ui.label("Air Quality Forecast").classes("text-2xl font-bold")
-
-    print("EFTER OVERSKRIFT")
 
 
     # Spinner
     spinner = ui.spinner(size="lg")
     spinner.bind_visibility_from(vm.state, "is_loading")
 
-    print("FØR BYVÆLGER")
     # Byvælger
     city_select = ui.select(
         options={
@@ -149,9 +147,56 @@ def forecast_page():
         label="Vælg by"
     )
 
-    city_select.bind_value(vm.state, "city")
-    city_select.on_value_change(lambda e: update_city())
+    async def change_city(e):
+        vm.state.city = e.value
+        vm.save_city()
+        await update_city()
 
+    city_select.on_value_change(change_city)
+
+    city_select.bind_value(vm.state, "city")
+
+    async def choose_favorite(city):
+        vm.state.city = city
+        city_select.value = city
+        vm.save_city()
+        await update_city()
+
+    def add_current_favorite():
+        vm.add_favorite()
+        show_favorites.refresh()
+
+    def remove_current_favorite(city):
+        vm.remove_favorite(city)
+        show_favorites.refresh()
+
+    @ui.refreshable
+    def show_favorites():
+        favorites = vm.get_favorites()
+
+        ui.label("Dine favoritbyer").classes("text-lg font-bold")
+
+        if not favorites:
+            ui.label("Du har endnu ingen favoritbyer.")
+            return
+
+        for city in favorites:
+            with ui.row().classes("items-center"):
+                ui.button(
+                    city,
+                    on_click=lambda c=city: choose_favorite(c)
+                )
+                ui.button(
+                    "Fjern",
+                    on_click=lambda c=city: remove_current_favorite(c)
+                ).props("flat color=negative")
+
+    ui.button(
+        "Gem valgt by som favorit",
+        on_click=add_current_favorite
+    )
+
+    show_favorites()
 
     # Parameter-vælger
     parameter_select = ui.select(
@@ -164,16 +209,18 @@ def forecast_page():
         label="Vælg parameter"
     )
 
+    def change_parameter(e):
+        vm.state.parameter = e.value
+        vm.save_parameter()
+        update_parameter()
+
+    parameter_select.on_value_change(change_parameter)
+
     parameter_select.bind_value(vm.state, "parameter")
-    parameter_select.on_value_change(lambda e: update_parameter())
 
-
-    print("FØR GRAF OG TABEL")
 
     vis_graf()
     vis_tabel()
-
-    print("EFTER GRAF OG TABEL")
 
     # Hent startdata, efter siden er blevet vist
     ui.timer(0.1, update_city, once=True)
